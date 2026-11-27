@@ -1,0 +1,68 @@
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>474</x><y>333</y><w>189</w><h>171</h></coordinates><panel_attributes>BookCopy
+--
+- id: int
+- bookId: int
+- avaliable: bool
+--
++ isAvaliable()
++ markAsBorrowed()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>96</x><y>630</y><w>189</w><h>171</h></coordinates><panel_attributes>Reader
+--
+- id: int
+- name: String
+- loans: List&lt;Loan&gt;
+--
++ borrow(copy): Loan
++ getLoans(): List</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>474</x><y>630</y><w>189</w><h>171</h></coordinates><panel_attributes>Loan
+--
+- id: int
+- readerId: int
+- copyId: int
+- borrowedAt: LocalDateTime</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>96</x><y>333</y><w>189</w><h>171</h></coordinates><panel_attributes>Book
+--
+- id: int
+- title: String
+- author: String
+- copies: List&lt;BookCopy&gt;
+--
++ addCopy(int copyId)
++ hasAvailableCopy()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1374</x><y>612</y><w>189</w><h>99</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+BookRepository
+--
++ save(book)
++ findById(id)
++ findByTitle(title)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1374</x><y>423</y><w>189</w><h>99</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+ReaderRepository
+--
++ save(reader)
++ findById(id)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1374</x><y>792</y><w>189</w><h>99</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+LoanRepository
+--
++ save(loan)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>870</x><y>387</y><w>189</w><h>72</h></coordinates><panel_attributes>ConsoleApplication
+--
++ run()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>870</x><y>567</y><w>189</w><h>171</h></coordinates><panel_attributes>LibraryService
+--
+- BookRepository
+- ReaderRepository
+- LoanRepository
+--
++ addBook()
++ addCopy()
++ addReader()
++ borrowBook()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1716</x><y>423</y><w>189</w><h>99</h></coordinates><panel_attributes>InMemoryReaderRepository
+--
++ save(reader)
++ findById(id)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1716</x><y>612</y><w>189</w><h>99</h></coordinates><panel_attributes>InMemoryBookRepository
+--
++ save(book)
++ findById(id)
++ findByTitle(title)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1716</x><y>792</y><w>189</w><h>99</h></coordinates><panel_attributes>InMemoryLoanRepository
+--
++ save(loan)
++ findAll()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>450</y><w>27</w><h>135</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1554</x><y>468</y><w>180</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;180;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1554</x><y>657</y><w>180</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;180;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1554</x><y>837</y><w>180</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;180;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>648</y><w>189</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;190;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1212</x><y>459</y><w>27</w><h>396</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;420</additional_attributes></element><element><id>Relation</id><coordinates><x>1212</x><y>459</y><w>171</w><h>27</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>170;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1212</x><y>648</y><w>180</w><h>27</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>180;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1212</x><y>828</y><w>180</w><h>27</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>180;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>276</x><y>414</y><w>216</w><h>27</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;220;10</additional_attributes></element><element><id>Relation</id><coordinates><x>276</x><y>711</y><w>216</w><h>27</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;220;10</additional_attributes></element><element><id>Relation</id><coordinates><x>564</x><y>495</y><w>27</w><h>153</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element></diagram>
